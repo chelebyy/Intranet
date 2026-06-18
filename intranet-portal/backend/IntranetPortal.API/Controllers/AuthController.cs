@@ -14,6 +14,7 @@ namespace IntranetPortal.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class AuthController : ControllerBase
 {
     private readonly IAuthenticationService _authService;
@@ -39,7 +40,6 @@ public class AuthController : ControllerBase
     /// Reference: API_SPECIFICATION.md Section 2.1
     /// </summary>
     [HttpPost("login")]
-    [AllowAnonymous]
     public async Task<ActionResult<ApiResponse<LoginResponseDto>>> Login([FromBody] LoginRequestDto request)
     {
         try
